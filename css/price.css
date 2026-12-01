@@ -1,0 +1,290 @@
+/* AppNest Store — pricing layer (DRAFT) */
+
+/* ---------- offer bar ---------- */
+.offer-wrap { margin-top: 0; margin-bottom: 26px; }
+.offer-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px 22px;
+  flex-wrap: wrap;
+  padding: 16px 22px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(227, 38, 54, 0.20), rgba(227, 38, 54, 0.03));
+  border: 1px solid rgba(227, 38, 54, 0.38);
+  box-shadow: 0 0 34px rgba(227, 38, 54, 0.16) inset;
+  overflow: hidden;
+}
+.offer-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.06) 50%, transparent 70%);
+  transform: translateX(-100%);
+  animation: offerShine 6s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes offerShine { 0%, 70% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+.offer-tag {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: #fff;
+  background: linear-gradient(135deg, var(--red), var(--red-bright));
+  border-radius: 12px;
+  padding: 10px 14px;
+  box-shadow: 0 0 22px rgba(227, 38, 54, 0.45);
+  white-space: nowrap;
+}
+.offer-copy { flex: 1 1 260px; min-width: 220px; }
+.offer-copy h3 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+  margin-bottom: 4px;
+}
+.offer-copy p { font-size: 0.84rem; color: var(--muted); }
+
+/* ---------- price block on a card ---------- */
+.price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  flex-wrap: wrap;
+  padding-top: 12px;
+}
+.price-new {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.42rem;
+  line-height: 1;
+  color: #fff;
+  letter-spacing: 0.01em;
+}
+.price-new small {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-inline-start: 3px;
+}
+.price-old {
+  font-size: 0.86rem;
+  color: var(--faint);
+  text-decoration: line-through;
+  text-decoration-color: rgba(255, 57, 75, 0.75);
+  text-decoration-thickness: 1.5px;
+}
+.disc {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #fff;
+  background: rgba(227, 38, 54, 0.9);
+  border-radius: 7px;
+  padding: 3px 8px;
+  white-space: nowrap;
+}
+.price-note {
+  font-size: 0.7rem;
+  color: var(--faint);
+  margin-top: 2px;
+}
+
+/* ---------- order button ---------- */
+.btn-order {
+  background: linear-gradient(135deg, #1FA855, #25D366);
+  color: #fff;
+  box-shadow: 0 0 20px rgba(37, 211, 102, 0.32), inset 0 0 10px rgba(255, 255, 255, 0.1);
+}
+.btn-order:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 30px rgba(37, 211, 102, 0.5), inset 0 0 10px rgba(255, 255, 255, 0.14);
+}
+.btn-order svg { width: 15px; height: 15px; }
+
+/* ---------- pay / how to buy ---------- */
+.pay-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+  margin-top: 8px;
+}
+.pay-step {
+  position: relative;
+  padding: 20px 18px 18px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+.pay-step .step-n {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.85rem;
+  color: #fff;
+  background: linear-gradient(135deg, var(--red), var(--red-bright));
+  margin-bottom: 10px;
+}
+.pay-step h3 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.pay-step p { font-size: 0.82rem; color: var(--muted); line-height: 1.7; }
+.pay-total {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 18px 20px;
+  border-radius: 14px;
+  border: 1px dashed rgba(227, 38, 54, 0.45);
+  background: rgba(227, 38, 54, 0.06);
+}
+.pay-total .bundle-name { font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; }
+.pay-total .bundle-desc { font-size: 0.8rem; color: var(--muted); }
+.pay-total .grow { flex: 1 1 240px; }
+
+/* ---------- owner mode ---------- */
+.owner-chip {
+  position: fixed;
+  inset-inline-start: 16px;
+  bottom: 16px;
+  z-index: 90;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 9px 13px;
+  border-radius: 10px;
+  color: #fff;
+  background: rgba(31, 168, 85, 0.92);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- small screens ---------- */
+@media (max-width: 560px) {
+  .offer-bar { padding: 14px 16px; }
+  .offer-tag { font-size: 1.25rem; padding: 9px 12px; }
+  .price-new { font-size: 1.28rem; }
+}
+
+/* ---------- social icons (Facebook / Instagram) ---------- */
+.social-btn {
+  padding-inline: 16px;
+  letter-spacing: 0;
+}
+.social-btn svg { width: 18px; height: 18px; }
+.footer-links a { display: inline-flex; align-items: center; gap: 8px; }
+.footer-links a svg { width: 15px; height: 15px; color: var(--red-bright); flex: none; }
+
+/* ---------- owner link (private repo, 404 for everyone else) ---------- */
+.owner-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  color: var(--faint);
+  opacity: 0.55;
+  transition: opacity 0.2s, color 0.2s;
+}
+.owner-link:hover { opacity: 1; color: var(--muted); }
+.owner-link svg { width: 13px; height: 13px; }
+
+/* ---------- services: cards (no prices) ---------- */
+.svc-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px 18px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+  padding: 18px 22px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(227, 38, 54, 0.18), rgba(227, 38, 54, 0.02));
+  border: 1px solid rgba(227, 38, 54, 0.34);
+}
+.svc-badge {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.45rem;
+  line-height: 1;
+  color: #fff;
+  background: linear-gradient(135deg, var(--red), var(--red-bright));
+  border-radius: 12px;
+  padding: 10px 14px;
+  box-shadow: 0 0 22px rgba(227, 38, 54, 0.42);
+  white-space: nowrap;
+}
+.svc-head-copy { flex: 1 1 300px; min-width: 220px; }
+.svc-head-copy h3 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+  margin-bottom: 5px;
+}
+.svc-head-copy p { font-size: 0.85rem; color: var(--muted); line-height: 1.7; }
+
+.svc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(258px, 1fr));
+  gap: 16px;
+}
+.svc-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px 20px;
+  border-radius: var(--radius);
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+.svc-card:hover { border-color: rgba(227, 38, 54, 0.45); transform: translateY(-3px); }
+.svc-ico {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  color: var(--red-bright);
+  background: var(--red-dim);
+  border: 1px solid rgba(227, 38, 54, 0.3);
+}
+.svc-ico svg { width: 25px; height: 25px; }
+.svc-card h3 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: 0.01em;
+}
+.svc-desc { font-size: 0.86rem; color: var(--muted); line-height: 1.75; }
+.svc-feats { list-style: none; display: grid; gap: 6px; margin-top: 2px; }
+.svc-feats li {
+  position: relative;
+  padding-inline-start: 16px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.svc-feats li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 2px;
+  top: 0.55em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--red);
+}
+.svc-order { margin-top: auto; align-self: flex-start; }
+
+@media (max-width: 560px) {
+  .svc-card { padding: 18px 16px; }
+}

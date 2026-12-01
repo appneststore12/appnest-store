@@ -1,0 +1,8 @@
+Assets used in "سباق السحاب" (all free for any use):
+- ambientCG (CC0 1.0): Asphalt031, Grass001, Facade001, Facade006, Facade017, Concrete034 (512px compressed JPG). https://ambientcg.com
+- Kenney City Builder Starter Kit (CC0 1.0 assets): building-small-a/b/c/d, building-garage + colormap. https://github.com/KenneyNL/Starter-Kit-City-Builder  https://kenney.nl
+- three.js r160 (MIT) https://threejs.org
+- PeerJS 1.5.4 (MIT) https://peerjs.com (uses free public server 0.peerjs.com)
+- Kenney Car Kit (CC0 1.0): sedan-sports, race, race-future, hatchback-sports (car models, recoloured per player). https://kenney.nl/assets/car-kit  (files taken from the public mirror https://github.com/shorepine/kenney/tree/main/3d/car)
+
+Quaternius Cars pack (Sports Car, Sports Car 2, Normal Car 1, Normal Car 2), CC0 1.0. https://quaternius.com/packs/cars.html (GLB copies from huggingface.co/datasets/codepawl/quaternius-glb, license cc0-1.0). Recolored per player, geometry re-packed.
